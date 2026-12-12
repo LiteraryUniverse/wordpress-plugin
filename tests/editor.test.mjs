@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+
+const blocks = new Map()
+const wp = {
+    blocks: { registerBlockType: (name, settings) => blocks.set(name, settings) },
+    blockEditor: { useBlockProps: () => ({}) },
+    components: { TextControl: 'text', RangeControl: 'range' },
+    element: { createElement: (type, props, ...children) => ({ type, props, children }) },
+}
+const labels = { latest: 'Latest', featured: 'Featured', blog: 'Blog', post: 'Post', count: 'Count', language: 'Language' }
+const script = readFileSync(new URL('../literary-universe/editor.js', import.meta.url), 'utf8')
+runInNewContext(script, { window: { wp, literaryUniverseLabels: labels } })
+
+for (const kind of ['latest', 'featured']) {
+    test(kind + ' edits only its own settings and saves no cached HTML', () => {
+        const block = blocks.get('literary-universe/' + kind)
+        const attributes = {}
+        const { children } = block.edit({
+            attributes,
+            setAttributes: patch => Object.assign(attributes, patch),
+        })
+        const [, blog, selection, language] = children
+        blog.props.onChange('ink')
+        language.props.onChange('cs')
+        if (kind === 'latest') {
+            assert.equal(selection.type, 'range')
+            assert.equal(selection.props.max, 25)
+            selection.props.onChange(5)
+            assert.deepEqual(attributes, { blogId: 'ink', language: 'cs', count: 5 })
+        } else {
+            assert.equal(selection.type, 'text')
+            selection.props.onChange('abc')
+            assert.deepEqual(attributes, { blogId: 'ink', language: 'cs', postId: 'abc' })
+        }
+        assert.equal(block.save(), null)
+    })
+}
