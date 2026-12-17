@@ -10,7 +10,7 @@
             icon: 'book-alt',
             edit({ attributes, setAttributes }) {
                 const text = (name, label) => el(TextControl, {
-                    label, value: attributes[name],
+                    label, value: attributes[name] ?? '',
                     onChange: value => setAttributes({ [name]: value }),
                     __next40pxDefaultSize: true,
                     __nextHasNoMarginBottom: true,
@@ -19,8 +19,8 @@
                     el('strong', null, labels[kind]),
                     text('blogId', labels.blog),
                     kind === 'featured' ? text('postId', labels.post) : el(RangeControl, {
-                        label: labels.count, value: attributes.count, min: 1, max: 25,
-                        onChange: count => setAttributes({ count }),
+                        label: labels.count, value: attributes.count ?? 3, min: 1, max: 25,
+                        onChange: count => setAttributes({ count: Number.isInteger(count) ? count : 3 }),
                         __next40pxDefaultSize: true,
                         __nextHasNoMarginBottom: true,
                     }),

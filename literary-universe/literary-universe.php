@@ -89,27 +89,40 @@ function feed_items( string $blog, string $language ): array {
     return $responses[ $url ];
 }
 
+function plain_text( mixed $value ): string {
+    return is_string( $value ) ? trim( $value ) : '';
+}
+
+function escape_feed_text( string $text ): string {
+    // WordPress processes shortcodes after rendering dynamic blocks.
+    return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( $text ) );
+}
+
 function render_posts( array $attrs, bool $featured ): string {
-    $id = trim( $attrs['postId'] ?? '' );
+    $id = plain_text( $attrs['postId'] ?? '' );
     if ( $featured && '' === $id ) {
         return '';
     }
-    $limit = $featured ? 1 : max( 1, min( 25, $attrs['count'] ?? 3 ) );
-    $items = feed_items( trim( $attrs['blogId'] ?? '' ), trim( $attrs['language'] ?? '' ) );
+    $count = is_int( $attrs['count'] ?? null ) ? $attrs['count'] : 3;
+    $limit = $featured ? 1 : max( 1, min( 25, $count ) );
+    $items = feed_items( plain_text( $attrs['blogId'] ?? '' ), plain_text( $attrs['language'] ?? '' ) );
     $links = array();
     foreach ( $items as $item ) {
-        if ( ! is_string( $item['id'] ?? null ) || ( $featured && $id !== $item['id'] )
-            || ! is_string( $item['title'] ?? null ) || '' === trim( $item['title'] )
-            || ! is_string( $item['url'] ?? null ) || ! str_starts_with( $item['url'], 'https://literaryuniverse.com/' ) ) {
+        if ( ! is_array( $item ) || '' === plain_text( $item['id'] ?? '' ) || ( $featured && $id !== $item['id'] ) ) {
             continue;
         }
-        $link = sprintf( '<a href="%s">%s</a>', esc_url( $item['url'] ), esc_html( $item['title'] ) );
+        $title = plain_text( $item['title'] ?? '' );
+        $url = plain_text( $item['url'] ?? '' );
+        if ( '' === $title || ! str_starts_with( $url, 'https://literaryuniverse.com/' ) ) {
+            continue;
+        }
+        $link = sprintf( '<a href="%s">%s</a>', esc_url( $url ), escape_feed_text( $title ) );
         if ( true === ( $item['_literary_universe']['is_ai_generated'] ?? false ) ) {
             $link .= ' <small>' . esc_html__( 'AI-generated', 'literary-universe' ) . '</small>';
         }
-        $intro = $item['content_text'] ?? '';
-        if ( is_string( $intro ) && '' !== $intro && $intro !== $item['title'] ) {
-            $link .= '<p>' . esc_html( $intro ) . '</p>';
+        $intro = plain_text( $item['content_text'] ?? '' );
+        if ( '' !== $intro && $intro !== $title ) {
+            $link .= '<p>' . escape_feed_text( $intro ) . '</p>';
         }
         $links[] = $link;
         if ( count( $links ) >= $limit ) {

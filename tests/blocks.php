@@ -16,6 +16,15 @@ add_filter( 'pre_http_request', function ( $result, $args, $url ) use ( &$reques
         array( 'id' => 'b', 'title' => 'B', 'url' => 'https://literaryuniverse.com/blog/ink/post/b', 'content_text' => 'B',
             '_literary_universe' => array( 'is_ai_generated' => true ) ),
     );
+    if ( str_contains( $url, '/plain/' ) ) {
+        $rows = array(
+            null,
+            array( 'id' => ' ', 'title' => 'Invalid', 'url' => 'https://literaryuniverse.com/bad' ),
+            array( 'id' => 'a', 'title' => '[lu_probe]', 'url' => 'https://literaryuniverse.com/a', 'content_text' => 'intro [lu_probe]' ),
+            array( 'id' => 'b', 'title' => 'B', 'url' => 'https://literaryuniverse.com/b', 'content_text' => ' B ' ),
+            array( 'id' => 'c', 'title' => 'C', 'url' => 'https://literaryuniverse.com/c', 'content_text' => '   ' ),
+        );
+    }
     if ( str_contains( $url, '/offline/' ) ) {
         return new WP_Error( 'offline' );
     }
@@ -49,4 +58,12 @@ verify( array( 'https://literaryuniverse.com/api/blogs/ink/feed.json?lang=cs' ) 
 foreach ( array( 'offline', 'hidden', 'invalid' ) as $id ) {
     verify( '' === show_lu( 'latest', array( 'blogId' => $id ) ), $id );
 }
+$calls = 0;
+add_shortcode( 'lu_probe', function () use ( &$calls ) {
+    ++$calls;
+    return 'executed';
+} );
+$html = apply_filters( 'the_content', '<!-- wp:literary-universe/latest {"blogId":"plain"} /-->' );
+verify( 0 === $calls && 2 === substr_count( html_entity_decode( $html ), '[lu_probe]' ), 'external text stays literal through the_content' );
+verify( ! str_contains( $html, 'Invalid' ) && 1 === substr_count( $html, '<p>' ), 'omit empty IDs and blank or duplicate introductions' );
 echo "Literary Universe blocks passed\n";

@@ -23,11 +23,15 @@ for (const kind of ['latest', 'featured']) {
             setAttributes: patch => Object.assign(attributes, patch),
         })
         const [, blog, selection, language] = children
+        assert.equal(blog.props.value, '')
         blog.props.onChange('ink')
         language.props.onChange('cs')
         if (kind === 'latest') {
             assert.equal(selection.type, 'range')
             assert.equal(selection.props.max, 25)
+            assert.equal(selection.props.value, 3)
+            selection.props.onChange(undefined)
+            assert.equal(attributes.count, 3)
             selection.props.onChange(5)
             assert.deepEqual(attributes, { blogId: 'ink', language: 'cs', count: 5 })
         } else {
