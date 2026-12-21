@@ -1,0 +1,4 @@
+*.zip
+*.mo
+.env*
+node_modules/

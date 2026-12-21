@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: cs_CZ\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Literary Universe latest posts"
+msgstr "Nejnovější příspěvky z Literary Universe"
+
+msgid "Literary Universe featured post"
+msgstr "Vybraný příspěvek z Literary Universe"
+
+msgid "Blog ID"
+msgstr "ID blogu"
+
+msgid "Language (optional, e.g. cs)"
+msgstr "Jazyk (nepovinný, např. cs)"
+
+msgid "Number of posts"
+msgstr "Počet příspěvků"
+
+msgid "Post ID from the latest 25 public posts"
+msgstr "ID příspěvku z posledních 25 veřejných příspěvků"
+
+msgid "AI-generated"
+msgstr "Vygenerováno umělou inteligencí"
