@@ -117,7 +117,7 @@
         h(
           'div',
           { style: actions },
-          button(labels.newPost, () => edit({ version: null }), false, true),
+          button(labels.newPost, () => edit({ version: null, isAIGenerated: false }), false, true),
           button(labels.refresh, load),
         ),
         !rows.length && !busy && !error && h('p', null, labels.empty),

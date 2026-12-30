@@ -112,14 +112,19 @@ function author_posts( mixed $body ): array {
         'body' => wp_json_encode( $operation ),
     ) );
     $failed = array( 'error' => 'REQUEST_FAILED' );
-    if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+    $status = wp_remote_retrieve_response_code( $response );
+    if ( 200 !== $status && ( ! is_int( $status ) || $status < 400 || $status >= 500 ) ) {
         return $failed;
     }
     $result = json_decode( wp_remote_retrieve_body( $response ), true );
     if ( ! empty( $result['errors'] ) ) {
         $code = $result['errors'][0]['extensions']['code'] ?? '';
-        return in_array( $code, array( 'VERSION_CONFLICT', 'CONFLICT', 'FORBIDDEN', 'MARKDOWN_UNSUPPORTED', 'BAD_USER_INPUT', 'FAILED_PRECONDITION' ), true )
+        return in_array( $code, array( 'VERSION_CONFLICT', 'CONFLICT', 'FORBIDDEN', 'MARKDOWN_UNSUPPORTED', 'CONTENT_UNSUPPORTED', 'NOT_FOUND', 'BAD_USER_INPUT', 'FAILED_PRECONDITION' ), true )
             ? array( 'error' => $code ) : $failed;
+    }
+    // A client error may explain a refusal, but can never confirm a write.
+    if ( 200 !== $status ) {
+        return $failed;
     }
     $listing = 'list' === $body['action'];
     $rows = $listing ? ( $result['data']['rows'] ?? null ) : array( $result['data']['row'] ?? null );
@@ -184,6 +189,8 @@ function author_labels(): array {
         'CONFLICT' => __( 'This slug is in use. Check the post list before trying again.', 'literary-universe' ),
         'FORBIDDEN' => __( 'Check posting permissions and API scopes.', 'literary-universe' ),
         'BAD_USER_INPUT' => __( 'Check the title, slug and publication time.', 'literary-universe' ),
+        'NOT_FOUND' => __( 'The post is unavailable. Refresh the post list.', 'literary-universe' ),
+        'CONTENT_UNSUPPORTED' => __( 'Edit this body on Literary Universe to preserve its formatting.', 'literary-universe' ),
         'MARKDOWN_UNSUPPORTED' => __( 'Edit this body on Literary Universe to preserve its formatting.', 'literary-universe' ),
         'FAILED_PRECONDITION' => __( 'Check the blog and fan club settings on Literary Universe.', 'literary-universe' ),
         'CONFIGURATION' => __( 'Configure the blog ID and token on the server.', 'literary-universe' ),

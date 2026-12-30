@@ -221,3 +221,12 @@ msgstr "Fanouškovská tvorba"
 
 msgid "Timelines"
 msgstr "Časové osy"
+
+msgid "Fan club"
+msgstr "Fanklub"
+
+msgid "Blog community"
+msgstr "Komunita blogu"
+
+msgid "The post is unavailable. Refresh the post list."
+msgstr "Příspěvek není dostupný. Obnovte seznam příspěvků."

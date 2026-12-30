@@ -12,6 +12,13 @@ add_filter( 'pre_http_request', function ( $result, $args, $url ) use ( &$operat
         'title' => 'Draft', 'markdown' => 'Body', 'restrictions' => array( 'selectedPlans' => array( 'private' ) ),
     ) );
     $payload = array( 'data' => array( 'row' => $row, 'rows' => array( $row ) ) );
+    if ( 'rich' === ( $op['variables']['input']['expectedVersion'] ?? '' ) ) {
+        $code = $op['variables']['input']['post']['markdown'];
+        if ( $code ) {
+            $payload['errors'] = array( array( 'message' => 'secret', 'extensions' => array( 'code' => $code ) ) );
+        }
+        return array( 'response' => array( 'code' => 400 ), 'body' => wp_json_encode( $payload ) );
+    }
     if ( 'old' === ( $op['variables']['input']['expectedVersion'] ?? '' ) ) {
         $payload['errors'] = array( array( 'message' => 'secret', 'extensions' => array( 'code' => 'VERSION_CONFLICT' ) ) );
     }
@@ -49,6 +56,11 @@ foreach ( array(
 }
 $conflict = author_request( array( 'action' => 'publish', 'id' => 'p', 'version' => 'old' ) )->get_data();
 verify( array( 'error' => 'VERSION_CONFLICT' ) === $conflict, 'version conflict without raw error' );
+foreach ( array( 'MARKDOWN_UNSUPPORTED', 'CONTENT_UNSUPPORTED', 'NOT_FOUND', 'UNKNOWN', '' ) as $code ) {
+    $data = author_request( array( 'action' => 'save', 'id' => 'p', 'version' => 'rich', 'post' => array( 'markdown' => $code ) ) )->get_data();
+    $expected = ! $code || 'UNKNOWN' === $code ? 'REQUEST_FAILED' : $code;
+    verify( array( 'error' => $expected ) === $data, 'HTTP 400 returns only a known error, never partial data' );
+}
 $n = count( $operations );
 foreach ( array( array( 'action' => 'publish' ), array( 'action' => 'delete' ), array( 'post' => array( 'tags' => array( false ) ) ) + $save, array( 'post' => array( 'restrictions' => null ) ) + $save ) as $bad ) {
     verify( 'BAD_USER_INPUT' === author_request( $bad )->get_data()['error'], 'invalid operation' );

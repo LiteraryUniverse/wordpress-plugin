@@ -51,3 +51,13 @@ for (const kind of ['community', 'archive', 'fan-club']) {
         assert.equal(block.save(), null)
     })
 }
+
+test('Czech catalogue covers all editor and public strings', () => {
+    const read = path => readFileSync(new URL('../literary-universe/' + path, import.meta.url), 'utf8')
+    const catalogue = read('languages/literary-universe-cs_CZ.po')
+    for (const file of ['author.php', 'literary-universe.php']) {
+        for (const [, label] of read(file).matchAll(/__\( '([^']+)', 'literary-universe' \)/g)) {
+            assert.ok(catalogue.includes('msgid "' + label + '"'), label)
+        }
+    }
+})
