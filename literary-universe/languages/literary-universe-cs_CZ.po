@@ -215,3 +215,9 @@ msgstr "Komunita blogu Literary Universe"
 
 msgid "Literary Universe blog archive"
 msgstr "Archiv blogu Literary Universe"
+
+msgid "Fan art"
+msgstr "Fanouškovská tvorba"
+
+msgid "Timelines"
+msgstr "Časové osy"

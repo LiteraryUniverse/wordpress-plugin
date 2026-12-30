@@ -154,6 +154,8 @@ function community_html( array $data, string $kind ): string {
         'stories' => __( 'Stories', 'literary-universe' ),
         'universes' => __( 'Universes', 'literary-universe' ),
         'comics' => __( 'Comics', 'literary-universe' ),
+        'fanarts' => __( 'Fan art', 'literary-universe' ),
+        'timelines' => __( 'Timelines', 'literary-universe' ),
         'fanfiction' => __( 'Fan fiction', 'literary-universe' ),
         'reading-lists' => __( 'Reading lists', 'literary-universe' ),
         'authors' => __( 'Authors', 'literary-universe' ),

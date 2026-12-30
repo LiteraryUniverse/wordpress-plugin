@@ -20,7 +20,9 @@ add_filter( 'pre_http_request', function ( $result, $args, $url ) use ( &$reques
     $extra = array();
     if ( str_contains( $url, 'view=community' ) ) {
         $extra['_literary_universe'] = array(
-            'links' => array( array( 'url' => 'https://literaryuniverse.com/questions', 'section' => 'questions' ) ),
+            'links' => array( array( 'url' => 'https://literaryuniverse.com/questions', 'section' => 'questions' ),
+                array( 'url' => 'https://literaryuniverse.com/fanarts', 'section' => 'fanarts' ),
+                array( 'url' => 'https://literaryuniverse.com/timelines', 'section' => 'timelines' ) ),
             'pages' => array( array( 'url' => 'https://literaryuniverse.com/page/abc', 'title' => 'Books' ) ),
             'fan_club' => array(
                 'url' => 'https://literaryuniverse.com/fan-club', 'access_url' => 'https://evil.example/',
@@ -93,6 +95,7 @@ verify( ! $calls && str_contains( $club, 'Gold' ) && str_contains( $club, '&lt;b
 $n = count( $requests );
 $community = show_lu( 'community', array( 'blogId' => 'ink' ) );
 verify( $n === count( $requests ) && str_contains( $community, 'Questions and answers' ) && str_contains( $community, 'Books' ), 'community shares the feed' );
+verify( str_contains( $community, 'Fan art' ) && str_contains( $community, 'Timelines' ), 'universe sections' );
 $_GET['lu_page_ink'] = '2';
 $archive = show_lu( 'archive', $attrs );
 verify( str_contains( $archive, 'Author' ) && str_contains( $archive, 'LU-public-data/cover.jpg' ) && ! str_contains( $archive, 'other/cover.jpg' ), 'archive byline and cover' );
