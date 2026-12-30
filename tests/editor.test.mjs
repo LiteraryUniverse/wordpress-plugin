@@ -42,3 +42,12 @@ for (const kind of ['latest', 'featured']) {
         assert.equal(block.save(), null)
     })
 }
+
+for (const kind of ['community', 'archive', 'fan-club']) {
+    test(kind + ' uses only a blog and optional language', () => {
+        const block = blocks.get('literary-universe/' + kind)
+        const { children } = block.edit({ attributes: {}, setAttributes() {} })
+        assert.deepEqual(children.filter(x => x?.type === 'text').map(x => x.props.label), ['Blog', 'Language'])
+        assert.equal(block.save(), null)
+    })
+}

@@ -18,8 +18,200 @@ msgstr "Jazyk (nepovinný, např. cs)"
 msgid "Number of posts"
 msgstr "Počet příspěvků"
 
-msgid "Post ID from the latest 25 public posts"
-msgstr "ID příspěvku z posledních 25 veřejných příspěvků"
+msgid "Public post ID"
+msgstr "ID veřejného příspěvku"
 
 msgid "AI-generated"
 msgstr "Vygenerováno umělou inteligencí"
+
+msgid "Tags (one per line)"
+msgstr "Štítky (jeden na řádek)"
+
+msgid "Generated with AI"
+msgstr "Vytvořeno pomocí AI"
+
+msgid "This post has no fan club restriction. Set access on Literary Universe before publishing to members only."
+msgstr "Tento příspěvek nemá omezení pro fanklub. Pro zveřejnění jen pro členy nejprve nastavte přístup na Literary Universe."
+
+msgid "Literary Universe posts"
+msgstr "Příspěvky na Literary Universe"
+
+msgid "New post"
+msgstr "Nový příspěvek"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "No posts yet."
+msgstr "Zatím žádné příspěvky."
+
+msgid "Load more"
+msgstr "Načíst další"
+
+msgid "Title"
+msgstr "Název"
+
+msgid "URL slug (a–z, 0–9, - or _)"
+msgstr "Část URL (a–z, 0–9, - nebo _)"
+
+msgid "Introduction"
+msgstr "Úvod"
+
+msgid "Body (Markdown)"
+msgstr "Text (Markdown)"
+
+msgid "All posts"
+msgstr "Všechny příspěvky"
+
+msgid "Draft"
+msgstr "Koncept"
+
+msgid "Published"
+msgstr "Publikováno"
+
+msgid "Scheduled"
+msgstr "Naplánováno"
+
+msgid "Restricted on LU"
+msgstr "Omezený přístup na LU"
+
+msgid "Save changes"
+msgstr "Uložit změny"
+
+msgid "Create draft"
+msgstr "Vytvořit koncept"
+
+msgid "Save edits before changing publication. Changes to live posts appear immediately."
+msgstr "Před změnou zveřejnění uložte úpravy. U publikovaných příspěvků se změny projeví ihned."
+
+msgid "Publish now"
+msgstr "Publikovat nyní"
+
+msgid "Schedule in local time (optional)"
+msgstr "Naplánovat v místním čase (nepovinné)"
+
+msgid "Schedule"
+msgstr "Naplánovat"
+
+msgid "Return to draft"
+msgstr "Vrátit do konceptů"
+
+msgid "Publish this post on Literary Universe now?"
+msgstr "Publikovat příspěvek na Literary Universe nyní?"
+
+msgid "Schedule publication on Literary Universe?"
+msgstr "Naplánovat publikaci na Literary Universe?"
+
+msgid "Return this post to draft on Literary Universe?"
+msgstr "Vrátit příspěvek na Literary Universe do konceptů?"
+
+msgid "Discard your unsaved changes?"
+msgstr "Zahodit neuložené změny?"
+
+msgid "Edit this rich body on Literary Universe. You can still update the other fields here."
+msgstr "Text upravte na Literary Universe. Ostatní pole můžete upravit zde."
+
+msgid "Choose a future date and time."
+msgstr "Zvolte budoucí datum a čas."
+
+msgid "Working…"
+msgstr "Zpracovávám…"
+
+msgid "Saved on Literary Universe."
+msgstr "Uloženo na Literary Universe."
+
+msgid "This post changed. Copy your edits, then reopen the post."
+msgstr "Příspěvek se změnil. Zkopírujte úpravy a příspěvek znovu otevřete."
+
+msgid "This slug is in use. Check the post list before trying again."
+msgstr "Tuto adresu už používá jiný příspěvek. Zkontrolujte seznam příspěvků."
+
+msgid "Check posting permissions and API scopes."
+msgstr "Zkontrolujte oprávnění k publikaci a rozsah přístupu API."
+
+msgid "Check the title, slug and publication time."
+msgstr "Zkontrolujte název, adresu a čas publikace."
+
+msgid "Edit this body on Literary Universe to preserve its formatting."
+msgstr "Pro zachování formátování upravte text na Literary Universe."
+
+msgid "Check the blog and fan club settings on Literary Universe."
+msgstr "Zkontrolujte nastavení blogu a fanklubu na Literary Universe."
+
+msgid "Configure the blog ID and token on the server."
+msgstr "Nastavte na serveru ID blogu a token."
+
+msgid "Could not confirm the result. Check Literary Universe before retrying."
+msgstr "Výsledek se nepodařilo ověřit. Před dalším pokusem zkontrolujte Literary Universe."
+
+msgid "Home"
+msgstr "Domů"
+
+msgid "News"
+msgstr "Novinky"
+
+msgid "About"
+msgstr "O blogu"
+
+msgid "Stories"
+msgstr "Příběhy"
+
+msgid "Universes"
+msgstr "Vesmíry"
+
+msgid "Comics"
+msgstr "Komiksy"
+
+msgid "Fan fiction"
+msgstr "Fanouškovské příběhy"
+
+msgid "Reading lists"
+msgstr "Seznamy četby"
+
+msgid "Authors"
+msgstr "Autoři"
+
+msgid "Commentary"
+msgstr "Komentáře"
+
+msgid "Courses"
+msgstr "Kurzy"
+
+msgid "Questions and answers"
+msgstr "Otázky a odpovědi"
+
+msgid "Forum"
+msgstr "Fórum"
+
+msgid "Events"
+msgstr "Události"
+
+msgid "Literary Universe fan club"
+msgstr "Fanklub Literary Universe"
+
+msgid "Mailing list"
+msgstr "Odběr novinek"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "FAQ"
+msgstr "Časté dotazy"
+
+msgid "View tiers and join"
+msgstr "Zobrazit úrovně a přidat se"
+
+msgid "Member access"
+msgstr "Přístup pro členy"
+
+msgid "Older posts"
+msgstr "Starší příspěvky"
+
+msgid "Newer posts"
+msgstr "Novější příspěvky"
+
+msgid "Literary Universe blog community"
+msgstr "Komunita blogu Literary Universe"
+
+msgid "Literary Universe blog archive"
+msgstr "Archiv blogu Literary Universe"
