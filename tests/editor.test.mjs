@@ -42,3 +42,22 @@ for (const kind of ['latest', 'featured']) {
         assert.equal(block.save(), null)
     })
 }
+
+for (const kind of ['community', 'archive', 'fan-club']) {
+    test(kind + ' uses only a blog and optional language', () => {
+        const block = blocks.get('literary-universe/' + kind)
+        const { children } = block.edit({ attributes: {}, setAttributes() {} })
+        assert.deepEqual(children.filter(x => x?.type === 'text').map(x => x.props.label), ['Blog', 'Language'])
+        assert.equal(block.save(), null)
+    })
+}
+
+test('Czech catalogue covers all editor and public strings', () => {
+    const read = path => readFileSync(new URL('../literary-universe/' + path, import.meta.url), 'utf8')
+    const catalogue = read('languages/literary-universe-cs_CZ.po')
+    for (const file of ['author.php', 'literary-universe.php']) {
+        for (const [, label] of read(file).matchAll(/__\( '([^']+)', 'literary-universe' \)/g)) {
+            assert.ok(catalogue.includes('msgid "' + label + '"'), label)
+        }
+    }
+})
